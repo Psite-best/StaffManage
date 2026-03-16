@@ -8,6 +8,8 @@ interface SidebarProps {
 const menuItems = [
   { id: 'staff', label: 'Сотрудники', icon: Users },
   { id: 'attestation', label: 'Аттестация', icon: FileCheck },
+  { id: 'documents', label: 'Документы (Сбор)', icon: FileText },
+  { id: 'test', label: 'Тестирование (ОЗП)', icon: BookOpen },
   { id: 'tariff', label: 'Тариф (1 сентября / 5 января)', icon: Calendar },
   { id: 'guide', label: 'Руководство', icon: BookOpen },
   { id: 'reports', label: 'Отчеты', icon: FileText },

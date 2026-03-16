@@ -5,19 +5,18 @@ import { Header } from "./components/Header";
 import { StaffList } from "./components/StaffList";
 import ImportExcelPage from "./pages/ImportExcelPage";
 
-
-function PlaceholderPage({ title }: { title: string }) {
-  return (
-    <div className="bg-white rounded-lg border border-border p-8 text-center">
-      <h3 className="text-xl font-semibold text-gray-900 mb-2">{title}</h3>
-      <p className="text-gray-600">Страница в разработке</p>
-    </div>
-  );
-}
+import AttestationPage from "./pages/AttestationPage";
+import DocumentsPage from "./pages/DocumentsPage";
+import TestPage from "./pages/TestPage";
+import TariffPage from "./pages/TariffPage";
+import GuidePage from "./pages/GuidePage";
+import ReportsPage from "./pages/ReportsPage";
 
 const pathToKey: Record<string, string> = {
   "/staff": "staff",
   "/attestation": "attestation",
+  "/documents": "documents",
+  "/test": "test",
   "/tariff": "tariff",
   "/guide": "guide",
   "/reports": "reports",
@@ -27,6 +26,8 @@ const pathToKey: Record<string, string> = {
 const keyToPath: Record<string, string> = {
   staff: "/staff",
   attestation: "/attestation",
+  documents: "/documents",
+  test: "/test",
   tariff: "/tariff",
   guide: "/guide",
   reports: "/reports",
@@ -36,6 +37,8 @@ const keyToPath: Record<string, string> = {
 const titles: Record<string, string> = {
   staff: "Сотрудники",
   attestation: "Аттестация",
+  documents: "Сбор документов",
+  test: "Тестирование (ОЗП)",
   tariff: "Тариф (1 сентября / 5 января)",
   guide: "Руководство",
   reports: "Отчеты",
@@ -70,10 +73,12 @@ export default function App() {
               <Route path="/" element={<Navigate to="/staff" replace />} />
 
               <Route path="/staff" element={<StaffList />} />
-              <Route path="/attestation" element={<PlaceholderPage title="Аттестация" />} />
-              <Route path="/tariff" element={<PlaceholderPage title="Тариф" />} />
-              <Route path="/guide" element={<PlaceholderPage title="Руководство" />} />
-              <Route path="/reports" element={<PlaceholderPage title="Отчеты" />} />
+              <Route path="/attestation" element={<AttestationPage />} />
+              <Route path="/documents" element={<DocumentsPage />} />
+              <Route path="/test" element={<TestPage />} />
+              <Route path="/tariff" element={<TariffPage />} />
+              <Route path="/guide" element={<GuidePage />} />
+              <Route path="/reports" element={<ReportsPage />} />
               <Route path="/import" element={<ImportExcelPage />} />
 
               <Route path="*" element={<div>404</div>} />
